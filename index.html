@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Careers | Current Vacancies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Vacancy Cards */
+        .vacancies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .job-card {
+            background: #f9f9ff;
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.3s;
+            border-left: 6px solid #667eea;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .job-card h3 {
+            margin: 0 0 10px;
+            color: #333;
+        }
+
+        .job-card p {
+            margin: 6px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .job-card button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            border: none;
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .job-card button:hover {
+            opacity: 0.9;
+        }
+
+        /* Application Form */
+        .form-section {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .upload-box {
+            border: 2px dashed #bbb;
+            padding: 18px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #fafafa;
+        }
+
+        .upload-box input {
+            display: none;
+        }
+
+        .upload-success {
+            display: none;
+            margin-top: 10px;
+            color: #2e7d32;
+            font-size: 14px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .note {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 15px;
+            text-align: center;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Vacancy Section -->
+    <div id="vacancySection">
+        <h1>Current Job Vacancies</h1>
+        <p class="subtitle">Explore opportunities and apply for the role that fits you best</p>
+
+        <div class="vacancies">
+            <div class="job-card">
+                <h3>Software Developer</h3>
+                <p><strong>Experience:</strong> 1–3 Years</p>
+                <p><strong>Skills:</strong> Java / Python / Web Technologies</p>
+                <button onclick="openForm('Software Developer')">Apply</button>
+            </div>
+
+            <div class="job-card">
+                <h3>UI/UX Designer</h3>
+                <p><strong>Experience:</strong> 1–2 Years</p>
+                <p><strong>Skills:</strong> Figma, Adobe XD, User Research</p>
+                <button onclick="openForm('UI/UX Designer')">Apply</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Data Analyst</h3>
+                <p><strong>Experience:</strong> 2–4 Years</p>
+                <p><strong>Skills:</strong> SQL, Python, Power BI</p>
+                <button onclick="openForm('Data Analyst')">Apply</button>
+            </div>
+
+            <div class="job-card">
+                <h3>System Administrator</h3>
+                <p><strong>Experience:</strong> 2–5 Years</p>
+                <p><strong>Skills:</strong> Linux, Networking, Cloud Basics</p>
+                <button onclick="openForm('System Administrator')">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Form -->
+    <div class="form-section" id="formSection">
+        <h1>Apply for <span id="jobTitle"></span></h1>
+
+        <form onsubmit="return submitForm();">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" required>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Resume</label>
+                <label class="upload-box">
+                    <input type="file" accept=".pdf,.doc,.docx" onchange="showUploadMessage()">
+                    Click to upload resume
+                </label>
+                <div class="upload-success" id="uploadMsg">
+                    Thank you for uploading your resume.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Additional Message (Optional)</label>
+                <textarea rows="4"></textarea>
+            </div>
+
+            <button class="submit-btn">Submit Application</button>
+
+            <div class="note">
+                Resume is not stored or uploaded to any server.
+            </div>
+
+            <div class="success-message" id="successMsg">
+                Application submitted successfully.
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    function openForm(job) {
+        document.getElementById("vacancySection").style.display = "none";
+        document.getElementById("formSection").style.display = "block";
+        document.getElementById("jobTitle").innerText = job;
+    }
+
+    function showUploadMessage() {
+        document.getElementById("uploadMsg").style.display = "block";
+    }
+
+    function submitForm() {
+        document.getElementById("successMsg").style.display = "block";
+        return false;
+    }
+</script>
+
+</body>
+</html>
